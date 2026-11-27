@@ -6,6 +6,7 @@ const departmentFilter = document.getElementById("department-filter");
 const levelFilter = document.getElementById("level-filter");
 const creditsFilter = document.getElementById("credits-filter");
 const instructorFilter = document.getElementById("instructor-filter");
+const sortSelect = document.getElementById("sort-select");
 
 let allCourses = [];
 
@@ -46,7 +47,7 @@ function loadCourses(fileText) {
     return;
   }
   populateFilters(allCourses);
-  displayCourses(allCourses);
+  updateCourseList();
 }
 
 function isCourseObject(data) {
@@ -57,7 +58,7 @@ function showError(message) {
   errorMessage.textContent = message;
   allCourses = [];
   populateFilters(allCourses);
-  displayCourses(allCourses);
+  updateCourseList();
 }
 
 function getUniqueValues(courses, propertyName) {
@@ -102,9 +103,35 @@ function matchesFilters(course) {
   );
 }
 
-function applyFilters() {
+function compareText(textA, textB) {
+  const lowerA = textA.toLowerCase();
+  const lowerB = textB.toLowerCase();
+  if (lowerA < lowerB) {
+    return -1;
+  }
+  if (lowerA > lowerB) {
+    return 1;
+  }
+  return 0;
+}
+
+function sortCourses(courses, sortOption) {
+  if (sortOption === "none") {
+    return courses;
+  }
+  const parts = sortOption.split("-");
+  const field = parts[0];
+  const direction = parts[1] === "desc" ? -1 : 1;
+  return courses.sort(function (courseA, courseB) {
+    return compareText(String(courseA[field]), String(courseB[field])) * direction;
+  });
+}
+
+function updateCourseList() {
+  // Sorting the filtered copy so allCourses keeps its original order
   const filteredCourses = allCourses.filter(matchesFilters);
-  displayCourses(filteredCourses);
+  const sortedCourses = sortCourses(filteredCourses, sortSelect.value);
+  displayCourses(sortedCourses);
 }
 
 function displayCourses(courses) {
@@ -125,7 +152,8 @@ function showCourseDetails(course) {
 }
 
 fileInput.addEventListener("change", readCourseFile);
-departmentFilter.addEventListener("change", applyFilters);
-levelFilter.addEventListener("change", applyFilters);
-creditsFilter.addEventListener("change", applyFilters);
-instructorFilter.addEventListener("change", applyFilters);
+departmentFilter.addEventListener("change", updateCourseList);
+levelFilter.addEventListener("change", updateCourseList);
+creditsFilter.addEventListener("change", updateCourseList);
+instructorFilter.addEventListener("change", updateCourseList);
+sortSelect.addEventListener("change", updateCourseList);
