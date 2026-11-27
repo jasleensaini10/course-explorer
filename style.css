@@ -46,3 +46,15 @@ section h2 {
   border: 1px solid #cccccc;
   background-color: #fafafa;
 }
+
+.course-item {
+  padding: 12px;
+  margin-bottom: 6px;
+  border: 1px solid #cccccc;
+  background-color: #fafafa;
+  cursor: pointer;
+}
+
+.course-item:hover {
+  background-color: #e8eef5;
+}
