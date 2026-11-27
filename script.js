@@ -89,6 +89,24 @@ function populateFilters(courses) {
   populateDropdown(instructorFilter, getUniqueValues(courses, "instructor"));
 }
 
+function matchesSelection(courseValue, selectedValue) {
+  return selectedValue === "All" || String(courseValue) === selectedValue;
+}
+
+function matchesFilters(course) {
+  return (
+    matchesSelection(course.department, departmentFilter.value) &&
+    matchesSelection(course.level, levelFilter.value) &&
+    matchesSelection(course.credits, creditsFilter.value) &&
+    matchesSelection(course.instructor, instructorFilter.value)
+  );
+}
+
+function applyFilters() {
+  const filteredCourses = allCourses.filter(matchesFilters);
+  displayCourses(filteredCourses);
+}
+
 function displayCourses(courses) {
   courseList.textContent = "";
   courses.forEach(function (course) {
@@ -107,3 +125,7 @@ function showCourseDetails(course) {
 }
 
 fileInput.addEventListener("change", readCourseFile);
+departmentFilter.addEventListener("change", applyFilters);
+levelFilter.addEventListener("change", applyFilters);
+creditsFilter.addEventListener("change", applyFilters);
+instructorFilter.addEventListener("change", applyFilters);
