@@ -10,7 +10,8 @@ class Course {
     this._description = data.description || "No description available.";
     this._semester = data.semester || "";
   }
-    get id() { return this._id; }
+
+  get id() { return this._id; }
   get title() { return this._title; }
   get department() { return this._department; }
   get level() { return this._level; }
@@ -18,4 +19,16 @@ class Course {
   get instructor() { return this._instructor; }
   get description() { return this._description; }
   get semester() { return this._semester; }
+
+  getDetailsText() {
+    return `${this.id}
+Title: ${this.title}
+Department: ${this.department}
+Level: ${this.level}
+Credits: ${this.credits}
+Instructor: ${this.instructor}
+Semester: ${this.semester || "Unknown"}
+
+${this.description}`;
+  }
 }
