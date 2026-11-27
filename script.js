@@ -8,6 +8,8 @@ const creditsFilter = document.getElementById("credits-filter");
 const instructorFilter = document.getElementById("instructor-filter");
 const sortSelect = document.getElementById("sort-select");
 
+const SEASONS = ["Winter", "Spring", "Summer", "Fall"];
+
 let allCourses = [];
 
 function readCourseFile(event) {
@@ -115,6 +117,39 @@ function compareText(textA, textB) {
   return 0;
 }
 
+function getSemesterValue(semester) {
+  const parts = String(semester).split(" ");
+  const seasonIndex = SEASONS.indexOf(parts[0]);
+  const year = Number(parts[1]);
+  if (parts.length !== 2 || seasonIndex === -1 || isNaN(year)) {
+    return null;
+  }
+  return year * SEASONS.length + seasonIndex;
+}
+
+function compareSemesters(courseA, courseB, direction) {
+  const valueA = getSemesterValue(courseA.semester);
+  const valueB = getSemesterValue(courseB.semester);
+  // Keeping missing semesters at the end for both directions
+  if (valueA === null && valueB === null) {
+    return 0;
+  }
+  if (valueA === null) {
+    return 1;
+  }
+  if (valueB === null) {
+    return -1;
+  }
+  return (valueA - valueB) * direction;
+}
+
+function compareCourses(courseA, courseB, field, direction) {
+  if (field === "semester") {
+    return compareSemesters(courseA, courseB, direction);
+  }
+  return compareText(String(courseA[field]), String(courseB[field])) * direction;
+}
+
 function sortCourses(courses, sortOption) {
   if (sortOption === "none") {
     return courses;
@@ -123,7 +158,7 @@ function sortCourses(courses, sortOption) {
   const field = parts[0];
   const direction = parts[1] === "desc" ? -1 : 1;
   return courses.sort(function (courseA, courseB) {
-    return compareText(String(courseA[field]), String(courseB[field])) * direction;
+    return compareCourses(courseA, courseB, field, direction);
   });
 }
 
