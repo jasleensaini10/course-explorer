@@ -10,4 +10,12 @@ class Course {
     this._description = data.description || "No description available.";
     this._semester = data.semester || "";
   }
+    get id() { return this._id; }
+  get title() { return this._title; }
+  get department() { return this._department; }
+  get level() { return this._level; }
+  get credits() { return this._credits; }
+  get instructor() { return this._instructor; }
+  get description() { return this._description; }
+  get semester() { return this._semester; }
 }
