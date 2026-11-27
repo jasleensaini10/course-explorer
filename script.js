@@ -53,7 +53,7 @@ function loadCourses(fileText) {
 }
 
 function isCourseObject(data) {
-  return data !== null && typeof data === "object";
+  return data !== null && typeof data === "object" && !Array.isArray(data);
 }
 
 function showError(message) {
@@ -65,7 +65,7 @@ function showError(message) {
 
 function getUniqueValues(courses, propertyName) {
   const values = courses.map(function (course) {
-    return course[propertyName];
+    return String(course[propertyName]);
   });
   return Array.from(new Set(values));
 }
