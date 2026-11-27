@@ -45,6 +45,7 @@ section h2 {
   padding: 15px;
   border: 1px solid #cccccc;
   background-color: #fafafa;
+  white-space: pre-line;
 }
 
 .course-item {

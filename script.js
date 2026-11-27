@@ -28,8 +28,15 @@ function displayCourses(courses) {
     const item = document.createElement("div");
     item.className = "course-item";
     item.textContent = course.id;
+    item.addEventListener("click", function () {
+    showCourseDetails(course);
+    });
     courseList.appendChild(item);
   });
 }
+
+    item.addEventListener("click", function () {
+      showCourseDetails(course);
+    });
 
 fileInput.addEventListener("change", readCourseFile);
