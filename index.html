@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Explorer</title>
+</head>
+<body>
+  <h1>Course Explorer</h1>
+
+  <section id="load-section">
+    <h2>Load Courses (JSON)</h2>
+    <input type="file" id="file-input" accept=".json">
+    <p id="error-message"></p>
+  </section>
+
+  <section id="controls-section">
+    <h2>Sort and Filter</h2>
+
+    <label for="department-filter">Department:</label>
+    <select id="department-filter">
+      <option value="All">All</option>
+    </select>
+
+    <label for="level-filter">Level:</label>
+    <select id="level-filter">
+      <option value="All">All</option>
+    </select>
+
+    <label for="credits-filter">Credits:</label>
+    <select id="credits-filter">
+      <option value="All">All</option>
+    </select>
+
+    <label for="instructor-filter">Instructor:</label>
+    <select id="instructor-filter">
+      <option value="All">All</option>
+    </select>
+
+    <label for="sort-select">Sort By:</label>
+    <select id="sort-select">
+      <option value="none">None</option>
+      <option value="id-asc">ID (A-Z)</option>
+      <option value="id-desc">ID (Z-A)</option>
+      <option value="title-asc">Title (A-Z)</option>
+      <option value="title-desc">Title (Z-A)</option>
+      <option value="semester-asc">Semester (Earliest first)</option>
+      <option value="semester-desc">Semester (Latest first)</option>
+    </select>
+  </section>
+
+  <section id="main-section">
+    <div id="course-list"></div>
+    <div id="course-details">Select a course to see its details.</div>
+  </section>
+</body>
+</html>
