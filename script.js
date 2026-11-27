@@ -2,6 +2,10 @@ const fileInput = document.getElementById("file-input");
 const errorMessage = document.getElementById("error-message");
 const courseList = document.getElementById("course-list");
 const courseDetails = document.getElementById("course-details");
+const departmentFilter = document.getElementById("department-filter");
+const levelFilter = document.getElementById("level-filter");
+const creditsFilter = document.getElementById("credits-filter");
+const instructorFilter = document.getElementById("instructor-filter");
 
 let allCourses = [];
 
@@ -41,6 +45,7 @@ function loadCourses(fileText) {
     showError("No valid courses found in the file.");
     return;
   }
+  populateFilters(allCourses);
   displayCourses(allCourses);
 }
 
@@ -51,7 +56,37 @@ function isCourseObject(data) {
 function showError(message) {
   errorMessage.textContent = message;
   allCourses = [];
+  populateFilters(allCourses);
   displayCourses(allCourses);
+}
+
+function getUniqueValues(courses, propertyName) {
+  const values = courses.map(function (course) {
+    return course[propertyName];
+  });
+  return Array.from(new Set(values));
+}
+
+function addOption(select, value) {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  select.appendChild(option);
+}
+
+function populateDropdown(select, values) {
+  select.textContent = "";
+  addOption(select, "All");
+  values.forEach(function (value) {
+    addOption(select, value);
+  });
+}
+
+function populateFilters(courses) {
+  populateDropdown(departmentFilter, getUniqueValues(courses, "department"));
+  populateDropdown(levelFilter, getUniqueValues(courses, "level"));
+  populateDropdown(creditsFilter, getUniqueValues(courses, "credits"));
+  populateDropdown(instructorFilter, getUniqueValues(courses, "instructor"));
 }
 
 function displayCourses(courses) {
